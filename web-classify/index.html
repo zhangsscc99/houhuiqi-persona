@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>后会友期 · 8 位嘉宾四维分类</title>
+<style>
+  :root {
+    --bg: #0d0f12;
+    --surface: #161a21;
+    --surface-hover: #1e242e;
+    --surface-active: #252c38;
+    --border: #262c37;
+    --border-strong: #394252;
+    --text: #f2f4f8;
+    --text-muted: #98a2b3;
+    --text-dim: #6e7787;
+    --accent: #e5eaf2;
+    --danger: #ff6b6b;
+    --danger-soft: rgba(255, 107, 107, 0.14);
+    --danger-border: rgba(255, 107, 107, 0.45);
+    --ok: #98a2b3;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: max(16px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .progress-text {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .topbar-tip {
+    font-size: 13px;
+    color: var(--text-dim);
+    text-align: right;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: #1b2029;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 3.125%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 160ms ease;
+  }
+
+  .guest-note {
+    min-height: 24px;
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .guest-note:empty {
+    margin-top: 12px;
+  }
+
+  .stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: 8px;
+  }
+
+  .stage[hidden] {
+    display: none;
+  }
+
+  .q {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .q[data-active="true"] {
+    display: flex;
+  }
+
+  .q-meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  .q-stem {
+    margin: 0 0 28px;
+    font-size: 22px;
+    line-height: 1.48;
+    font-weight: 500;
+    color: #dfe4ec;
+    word-break: break-word;
+  }
+
+  .q-stem strong {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .opt-btn {
+    width: 100%;
+    min-height: 76px;
+    padding: 18px 20px;
+    text-align: left;
+    font-size: 18px;
+    line-height: 1.48;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: background-color 120ms ease, border-color 120ms ease, transform 80ms ease;
+  }
+
+  .opt-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+
+  .opt-btn:active {
+    background: var(--surface-active);
+    transform: scale(0.99);
+  }
+
+  .opt-btn.is-picked {
+    border-color: var(--accent);
+    background: #1d232d;
+  }
+
+  .q-actions {
+    margin-top: 22px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .sec-btn {
+    min-height: 56px;
+    padding: 14px 16px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .sec-btn:hover {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border-strong);
+  }
+
+  .sec-btn:active {
+    background: var(--surface-active);
+  }
+
+  .prev-btn {
+    flex: 0 0 104px;
+  }
+
+  .skip-btn {
+    flex: 1 1 auto;
+  }
+
+  .result {
+    padding-top: 20px;
+  }
+
+  .result[hidden] {
+    display: none;
+  }
+
+  .res-title {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .res-summary {
+    margin: 0 0 16px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .res-summary .diff-count {
+    color: var(--danger);
+    font-weight: 700;
+  }
+
+  .res-collision {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #f3c677;
+    background: rgba(243, 198, 119, 0.1);
+    border-left: 3px solid #f3c677;
+    border-radius: 4px;
+  }
+
+  .res-collision[hidden] {
+    display: none;
+  }
+
+  .res-list {
+    border-top: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .res-row {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .res-row.is-diff {
+    padding-left: 12px;
+    border-left: 3px solid var(--danger);
+    background: linear-gradient(90deg, var(--danger-soft) 0%, rgba(255, 107, 107, 0) 100%);
+  }
+
+  .res-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .res-left {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .res-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .res-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+
+  .res-row.is-diff .res-code {
+    color: var(--danger);
+  }
+
+  .res-code .ch-changed {
+    color: var(--danger);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .res-type {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  .res-badge {
+    font-size: 13px;
+    color: var(--ok);
+    white-space: nowrap;
+  }
+
+  .res-badge.is-diff {
+    color: var(--danger);
+    font-weight: 600;
+  }
+
+  .res-sub {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-dim);
+    word-break: break-word;
+  }
+
+  .res-row.is-diff .res-sub {
+    color: #ff9c9c;
+  }
+
+  .res-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .primary-btn {
+    width: 100%;
+    min-height: 58px;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0d0f12;
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    transition: opacity 120ms ease, transform 80ms ease;
+  }
+
+  .primary-btn:hover {
+    opacity: 0.92;
+  }
+
+  .primary-btn:active {
+    transform: scale(0.99);
+  }
+
+  .redo-btn {
+    width: 100%;
+  }
+
+  .copy-status {
+    min-height: 24px;
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .copy-fallback-wrap {
+    margin-top: 14px;
+  }
+
+  .copy-fallback-wrap[hidden] {
+    display: none;
+  }
+
+  .copy-fallback-tip {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .copy-fallback {
+    width: 100%;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    resize: vertical;
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div id="progress-text" class="progress-text">第 1 / 32</div>
+      <div class="topbar-tip">中途退出不会保存</div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <div id="guest-note" class="guest-note" aria-live="polite"></div>
+
+  <div id="quiz-stage" class="stage">
+    <!-- 1. 许飞 (Q1-Q4) -->
+    <section class="q" data-q="1" data-guest="0" data-dim="0" data-active="true">
+      <div class="q-meta">许飞 · 第 1 / 4 题</div>
+      <h2 class="q-stem"><strong>许飞</strong> · 遇到矛盾或委屈时，她更像哪种反应？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
+        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="2" data-guest="0" data-dim="1">
+      <div class="q-meta">许飞 · 第 2 / 4 题</div>
+      <h2 class="q-stem"><strong>许飞</strong> · 在亲近的友情里，她更像哪种相处方式？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
+        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="3" data-guest="0" data-dim="2">
+      <div class="q-meta">许飞 · 第 3 / 4 题</div>
+      <h2 class="q-stem"><strong>许飞</strong> · 开心、委屈或不爽的时候，她更像哪种表现？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
+        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="4" data-guest="0" data-dim="3">
+      <div class="q-meta">许飞 · 第 4 / 4 题</div>
+      <h2 class="q-stem"><strong>许飞</strong> · 处理问题和判断一段关系时，她更看重哪一头？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
+        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <!-- 2. 厉娜 (Q5-Q8) -->
+    <section class="q" data-q="5" data-guest="1" data-dim="0">
+      <div class="q-meta">厉娜 · 第 1 / 4 题</div>
+      <h2 class="q-stem"><strong>厉娜</strong> · 遇到矛盾或委屈时，她更像哪种反应？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
+        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="6" data-guest="1" data-dim="1">
+      <div class="q-meta">厉娜 · 第 2 / 4 题</div>
+      <h2 class="q-stem"><strong>厉娜</strong> · 在亲近的友情里，她更像哪种相处方式？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
+        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="7" data-guest="1" data-dim="2">
+      <div class="q-meta">厉娜 · 第 3 / 4 题</div>
+      <h2 class="q-stem"><strong>厉娜</strong> · 开心、委屈或不爽的时候，她更像哪种表现？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
+        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="8" data-guest="1" data-dim="3">
+      <div class="q-meta">厉娜 · 第 4 / 4 题</div>
+      <h2 class="q-stem"><strong>厉娜</strong> · 处理问题和判断一段关系时，她更看重哪一头？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
+        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <!-- 3. 马天宇 (Q9-Q12) -->
+    <section class="q" data-q="9" data-guest="2" data-dim="0">
+      <div class="q-meta">马天宇 · 第 1 / 4 题</div>
+      <h2 class="q-stem"><strong>马天宇</strong> · 遇到矛盾或委屈时，他更像哪种反应？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
+        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="10" data-guest="2" data-dim="1">
+      <div class="q-meta">马天宇 · 第 2 / 4 题</div>
+      <h2 class="q-stem"><strong>马天宇</strong> · 在亲近的友情里，他更像哪种相处方式？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
+        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="11" data-guest="2" data-dim="2">
+      <div class="q-meta">马天宇 · 第 3 / 4 题</div>
+      <h2 class="q-stem"><strong>马天宇</strong> · 开心、委屈或不爽的时候，他更像哪种表现？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
+        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="12" data-guest="2" data-dim="3">
+      <div class="q-meta">马天宇 · 第 4 / 4 题</div>
+      <h2 class="q-stem"><strong>马天宇</strong> · 处理问题和判断一段关系时，他更看重哪一头？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
+        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <!-- 4. 张萌 (Q13-Q16) -->
+    <section class="q" data-q="13" data-guest="3" data-dim="0">
+      <div class="q-meta">张萌 · 第 1 / 4 题</div>
+      <h2 class="q-stem"><strong>张萌</strong> · 遇到矛盾或委屈时，她更像哪种反应？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
+        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="14" data-guest="3" data-dim="1">
+      <div class="q-meta">张萌 · 第 2 / 4 题</div>
+      <h2 class="q-stem"><strong>张萌</strong> · 在亲近的友情里，她更像哪种相处方式？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
+        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="15" data-guest="3" data-dim="2">
+      <div class="q-meta">张萌 · 第 3 / 4 题</div>
+      <h2 class="q-stem"><strong>张萌</strong> · 开心、委屈或不爽的时候，她更像哪种表现？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
+        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="16" data-guest="3" data-dim="3">
+      <div class="q-meta">张萌 · 第 4 / 4 题</div>
+      <h2 class="q-stem"><strong>张萌</strong> · 处理问题和判断一段关系时，她更看重哪一头？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
+        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <!-- 5. 文吉儿 (Q17-Q20) -->
+    <section class="q" data-q="17" data-guest="4" data-dim="0">
+      <div class="q-meta">文吉儿 · 第 1 / 4 题</div>
+      <h2 class="q-stem"><strong>文吉儿</strong> · 遇到矛盾或委屈时，她更像哪种反应？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
+        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="18" data-guest="4" data-dim="1">
+      <div class="q-meta">文吉儿 · 第 2 / 4 题</div>
+      <h2 class="q-stem"><strong>文吉儿</strong> · 在亲近的友情里，她更像哪种相处方式？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
+        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="19" data-guest="4" data-dim="2">
+      <div class="q-meta">文吉儿 · 第 3 / 4 题</div>
+      <h2 class="q-stem"><strong>文吉儿</strong> · 开心、委屈或不爽的时候，她更像哪种表现？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
+        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="20" data-guest="4" data-dim="3">
+      <div class="q-meta">文吉儿 · 第 4 / 4 题</div>
+      <h2 class="q-stem"><strong>文吉儿</strong> · 处理问题和判断一段关系时，她更看重哪一头？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
+        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <!-- 6. 王子璇 (Q21-Q24) -->
+    <section class="q" data-q="21" data-guest="5" data-dim="0">
+      <div class="q-meta">王子璇 · 第 1 / 4 题</div>
+      <h2 class="q-stem"><strong>王子璇</strong> · 遇到矛盾或委屈时，她更像哪种反应？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
+        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="22" data-guest="5" data-dim="1">
+      <div class="q-meta">王子璇 · 第 2 / 4 题</div>
+      <h2 class="q-stem"><strong>王子璇</strong> · 在亲近的友情里，她更像哪种相处方式？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
+        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="23" data-guest="5" data-dim="2">
+      <div class="q-meta">王子璇 · 第 3 / 4 题</div>
+      <h2 class="q-stem"><strong>王子璇</strong> · 开心、委屈或不爽的时候，她更像哪种表现？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
+        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="24" data-guest="5" data-dim="3">
+      <div class="q-meta">王子璇 · 第 4 / 4 题</div>
+      <h2 class="q-stem"><strong>王子璇</strong> · 处理问题和判断一段关系时，她更看重哪一头？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
+        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <!-- 7. 白小纯 (Q25-Q28) -->
+    <section class="q" data-q="25" data-guest="6" data-dim="0">
+      <div class="q-meta">白小纯 · 第 1 / 4 题</div>
+      <h2 class="q-stem"><strong>白小纯</strong> · 遇到矛盾或委屈时，他更像哪种反应？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
+        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="26" data-guest="6" data-dim="1">
+      <div class="q-meta">白小纯 · 第 2 / 4 题</div>
+      <h2 class="q-stem"><strong>白小纯</strong> · 在亲近的友情里，他更像哪种相处方式？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
+        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="27" data-guest="6" data-dim="2">
+      <div class="q-meta">白小纯 · 第 3 / 4 题</div>
+      <h2 class="q-stem"><strong>白小纯</strong> · 开心、委屈或不爽的时候，他更像哪种表现？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
+        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="28" data-guest="6" data-dim="3">
+      <div class="q-meta">白小纯 · 第 4 / 4 题</div>
+      <h2 class="q-stem"><strong>白小纯</strong> · 处理问题和判断一段关系时，他更看重哪一头？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
+        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <!-- 8. 青稚 (Q29-Q32) -->
+    <section class="q" data-q="29" data-guest="7" data-dim="0">
+      <div class="q-meta">青稚 · 第 1 / 4 题</div>
+      <h2 class="q-stem"><strong>青稚</strong> · 遇到矛盾或委屈时，他更像哪种反应？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
+        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="30" data-guest="7" data-dim="1">
+      <div class="q-meta">青稚 · 第 2 / 4 题</div>
+      <h2 class="q-stem"><strong>青稚</strong> · 在亲近的友情里，他更像哪种相处方式？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
+        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="31" data-guest="7" data-dim="2">
+      <div class="q-meta">青稚 · 第 3 / 4 题</div>
+      <h2 class="q-stem"><strong>青稚</strong> · 开心、委屈或不爽的时候，他更像哪种表现？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
+        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+
+    <section class="q" data-q="32" data-guest="7" data-dim="3">
+      <div class="q-meta">青稚 · 第 4 / 4 题</div>
+      <h2 class="q-stem"><strong>青稚</strong> · 处理问题和判断一段关系时，他更看重哪一头？</h2>
+      <div class="q-options">
+        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
+        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
+        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+      </div>
+    </section>
+  </div>
+
+  <section id="result" class="result" hidden>
+    <h1 class="res-title">8 位嘉宾分类结果</h1>
+    <p id="res-summary" class="res-summary"></p>
+    <p id="res-collision" class="res-collision" hidden></p>
+    <div id="res-list" class="res-list"></div>
+    <div class="res-actions">
+      <button type="button" id="copy-btn" class="primary-btn">复制我的答案</button>
+      <button type="button" id="redo-btn" class="sec-btn redo-btn">重做</button>
+    </div>
+    <p id="copy-status" class="copy-status" aria-live="polite"></p>
+    <div id="copy-fallback-wrap" class="copy-fallback-wrap" hidden>
+      <p class="copy-fallback-tip">自动复制未生效，已选中下方文本，可直接复制粘回聊天：</p>
+      <textarea id="copy-fallback" class="copy-fallback" readonly rows="10"></textarea>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var GUESTS = [
+    { name: "许飞", current: "CBRF", type: "深潜追真型" },
+    { name: "厉娜", current: "WBOF", type: "硬壳直觉型" },
+    { name: "马天宇", current: "WBRF", type: "孤岛自洽型" },
+    { name: "张萌", current: "CMOT", type: "热烈破局型" },
+    { name: "文吉儿", current: "CMOF", type: "炽热求证型" },
+    { name: "王子璇", current: "WBRT", type: "体面清算型" },
+    { name: "白小纯", current: "CBOF", type: "锋芒坦荡型" },
+    { name: "青稚", current: "WMRT", type: "克己共进型" }
+  ];
+
+  var DIMS = [
+    { code: "D1", label: "冲突姿态" },
+    { code: "D2", label: "边界厚度" },
+    { code: "D3", label: "情绪可见度" },
+    { code: "D4", label: "处事重心" }
+  ];
+
+  var qNodes = Array.prototype.slice.call(document.querySelectorAll("section.q"));
+  var total = qNodes.length;
+  var progressText = document.getElementById("progress-text");
+  var progressFill = document.getElementById("progress-fill");
+  var guestNote = document.getElementById("guest-note");
+  var quizStage = document.getElementById("quiz-stage");
+  var resultSection = document.getElementById("result");
+  var resSummary = document.getElementById("res-summary");
+  var resCollision = document.getElementById("res-collision");
+  var resList = document.getElementById("res-list");
+  var copyBtn = document.getElementById("copy-btn");
+  var redoBtn = document.getElementById("redo-btn");
+  var copyStatus = document.getElementById("copy-status");
+  var copyFallbackWrap = document.getElementById("copy-fallback-wrap");
+  var copyFallback = document.getElementById("copy-fallback");
+
+  var currentIndex = 0;
+  var answers = new Array(total).fill(null);
+  var skipped = new Array(total).fill(false);
+  var latestCopyText = "";
+
+  function updateHeader(isDone) {
+    if (isDone) {
+      progressText.textContent = "已完成 " + total + " / " + total;
+      progressFill.style.width = "100%";
+      return;
+    }
+    var n = currentIndex + 1;
+    progressText.textContent = "第 " + n + " / " + total;
+    progressFill.style.width = ((n / total) * 100).toFixed(3) + "%";
+  }
+
+  function syncPickedState(idx) {
+    var sec = qNodes[idx];
+    if (!sec) return;
+    var chosen = skipped[idx] ? null : answers[idx];
+    var btns = sec.querySelectorAll(".opt-btn");
+    for (var i = 0; i < btns.length; i++) {
+      if (chosen && btns[i].getAttribute("data-choice") === chosen) {
+        btns[i].classList.add("is-picked");
+      } else {
+        btns[i].classList.remove("is-picked");
+      }
+    }
+  }
+
+  function showQuestion(idx, noteText) {
+    currentIndex = idx;
+    resultSection.hidden = true;
+    quizStage.hidden = false;
+    for (var i = 0; i < total; i++) {
+      if (i === idx) {
+        qNodes[i].setAttribute("data-active", "true");
+      } else {
+        qNodes[i].removeAttribute("data-active");
+      }
+    }
+    syncPickedState(idx);
+    updateHeader(false);
+    guestNote.textContent = noteText || "";
+    window.scrollTo(0, 0);
+  }
+
+  function buildResultsData() {
+    var rows = [];
+    var totalChanged = 0;
+    var changeParts = [];
+
+    for (var g = 0; g < GUESTS.length; g++) {
+      var guest = GUESTS[g];
+      var userLetters = [];
+      var diffs = [];
+      var guestChangeCodes = [];
+
+      for (var d = 0; d < 4; d++) {
+        var qIdx = g * 4 + d;
+        var orig = guest.current.charAt(d);
+        var val = answers[qIdx] || orig;
+        userLetters.push(val);
+        if (val !== orig) {
+          totalChanged++;
+          diffs.push({
+            dimIndex: d,
+            dimCode: DIMS[d].code,
+            dimLabel: DIMS[d].label,
+            from: orig,
+            to: val
+          });
+          guestChangeCodes.push(DIMS[d].code + "=" + orig + "→" + val);
+        }
+      }
+
+      var userCode = userLetters.join("");
+      if (guestChangeCodes.length > 0) {
+        changeParts.push(guest.name + " " + guestChangeCodes.join("、"));
+      }
+
+      rows.push({
+        name: guest.name,
+        type: guest.type,
+        current: guest.current,
+        userCode: userCode,
+        diffs: diffs,
+        changeCodes: guestChangeCodes
+      });
+    }
+
+    var lines = [];
+    for (var r = 0; r < rows.length; r++) {
+      var item = rows[r];
+      if (item.diffs.length === 0) {
+        lines.push(item.name + " " + item.userCode + "（现行 " + item.current + " 一致）");
+      } else {
+        lines.push(item.name + " " + item.userCode + "（现行 " + item.current + "，改了 " + item.changeCodes.join("、") + "）");
+      }
+    }
+    if (changeParts.length > 0) {
+      lines.push("改动：" + changeParts.join("；"));
+    } else {
+      lines.push("改动：无（32 题全部与现行一致）");
+    }
+
+    return {
+      rows: rows,
+      totalChanged: totalChanged,
+      changedGuests: changeParts.length,
+      copyText: lines.join("\n")
+    };
+  }
+
+  function renderResults() {
+    var data = buildResultsData();
+    latestCopyText = data.copyText;
+
+    quizStage.hidden = true;
+    guestNote.textContent = "";
+    resultSection.hidden = false;
+    copyStatus.textContent = "";
+    copyFallbackWrap.hidden = true;
+    updateHeader(true);
+
+    resSummary.textContent = "";
+    resSummary.appendChild(document.createTextNode("32 题里你改了 "));
+    var countSpan = document.createElement("span");
+    countSpan.className = data.totalChanged > 0 ? "diff-count" : "";
+    countSpan.textContent = String(data.totalChanged);
+    resSummary.appendChild(countSpan);
+    if (data.totalChanged === 0) {
+      resSummary.appendChild(document.createTextNode(" 处（与现行编码全部一致）"));
+    } else {
+      resSummary.appendChild(document.createTextNode(" 处（涉及 " + data.changedGuests + " 位嘉宾）"));
+    }
+
+    var codeMap = {};
+    for (var i = 0; i < data.rows.length; i++) {
+      var c = data.rows[i].userCode;
+      if (!codeMap[c]) codeMap[c] = [];
+      codeMap[c].push(data.rows[i].name);
+    }
+    var collisions = [];
+    var keys = Object.keys(codeMap);
+    for (var k = 0; k < keys.length; k++) {
+      if (codeMap[keys[k]].length > 1) {
+        collisions.push(codeMap[keys[k]].join("、") + "（" + keys[k] + "）");
+      }
+    }
+    if (collisions.length > 0) {
+      resCollision.textContent = "提示：以下嘉宾的四维编码重合：" + collisions.join("；");
+      resCollision.hidden = false;
+    } else {
+      resCollision.hidden = true;
+    }
+
+    resList.textContent = "";
+    for (var j = 0; j < data.rows.length; j++) {
+      var item = data.rows[j];
+      var isDiff = item.diffs.length > 0;
+
+      var row = document.createElement("div");
+      row.className = isDiff ? "res-row is-diff" : "res-row";
+      row.setAttribute("data-guest", item.name);
+
+      var main = document.createElement("div");
+      main.className = "res-main";
+
+      var left = document.createElement("div");
+      left.className = "res-left";
+
+      var nameEl = document.createElement("span");
+      nameEl.className = "res-name";
+      nameEl.textContent = item.name;
+      left.appendChild(nameEl);
+
+      var codeEl = document.createElement("span");
+      codeEl.className = "res-code";
+      for (var d = 0; d < 4; d++) {
+        var ch = document.createElement("span");
+        ch.textContent = item.userCode.charAt(d);
+        if (item.userCode.charAt(d) !== item.current.charAt(d)) {
+          ch.className = "ch-changed";
+        }
+        codeEl.appendChild(ch);
+      }
+      left.appendChild(codeEl);
+
+      if (!isDiff) {
+        var typeEl = document.createElement("span");
+        typeEl.className = "res-type";
+        typeEl.textContent = "「" + item.type + "」";
+        left.appendChild(typeEl);
+      }
+
+      var badge = document.createElement("span");
+      badge.className = isDiff ? "res-badge is-diff" : "res-badge";
+      badge.textContent = isDiff ? ("改了 " + item.diffs.length + " 维") : "一致";
+
+      main.appendChild(left);
+      main.appendChild(badge);
+      row.appendChild(main);
+
+      var sub = document.createElement("div");
+      sub.className = "res-sub";
+      if (!isDiff) {
+        sub.textContent = "现行 " + item.current;
+      } else {
+        var desc = [];
+        for (var m = 0; m < item.diffs.length; m++) {
+          var df = item.diffs[m];
+          desc.push(df.dimCode + " " + df.dimLabel + "：" + df.from + "→" + df.to);
+        }
+        sub.textContent = "现行 " + item.current + "「" + item.type + "」 · 改了 " + desc.join("；");
+      }
+      row.appendChild(sub);
+
+      resList.appendChild(row);
+    }
+
+    copyBtn.setAttribute("data-copy-text", latestCopyText);
+    window.scrollTo(0, 0);
+  }
+
+  function advanceFrom(idx) {
+    var next = idx + 1;
+    if (next >= total) {
+      renderResults();
+      return;
+    }
+    var prevGuestIdx = Math.floor(idx / 4);
+    var nextGuestIdx = Math.floor(next / 4);
+    var note = "";
+    if (nextGuestIdx !== prevGuestIdx) {
+      note = "已完成 " + GUESTS[prevGuestIdx].name + "（" + (prevGuestIdx + 1) + " / 8），下一位：" + GUESTS[nextGuestIdx].name;
+    }
+    showQuestion(next, note);
+  }
+
+  quizStage.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button");
+    if (!btn) return;
+    var sec = btn.closest("section.q");
+    if (!sec || sec.getAttribute("data-active") !== "true") return;
+
+    var idx = parseInt(sec.getAttribute("data-q"), 10) - 1;
+    var choice = btn.getAttribute("data-choice");
+    var action = btn.getAttribute("data-action");
+
+    if (choice) {
+      answers[idx] = choice;
+      skipped[idx] = false;
+      advanceFrom(idx);
+      return;
+    }
+
+    if (action === "skip") {
+      var gIdx = parseInt(sec.getAttribute("data-guest"), 10);
+      var dIdx = parseInt(sec.getAttribute("data-dim"), 10);
+      answers[idx] = GUESTS[gIdx].current.charAt(dIdx);
+      skipped[idx] = true;
+      advanceFrom(idx);
+      return;
+    }
+
+    if (action === "prev" && idx > 0) {
+      showQuestion(idx - 1, "");
+    }
+  });
+
+  function fallbackCopy(text) {
+    copyFallbackWrap.hidden = false;
+    copyFallback.value = text;
+    copyFallback.focus();
+    copyFallback.select();
+    try {
+      copyFallback.setSelectionRange(0, text.length);
+    } catch (e) {
+      // ignore selectionRange errors on older browsers
+    }
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    }
+    if (ok) {
+      copyStatus.textContent = "已复制，可直接粘回聊天";
+    } else {
+      copyStatus.textContent = "已选中下方文本，请手动复制粘回聊天";
+    }
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var text = latestCopyText;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () {
+        copyStatus.textContent = "已复制，可直接粘回聊天";
+        copyFallbackWrap.hidden = true;
+      }).catch(function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  });
+
+  redoBtn.addEventListener("click", function () {
+    answers = new Array(total).fill(null);
+    skipped = new Array(total).fill(false);
+    latestCopyText = "";
+    copyStatus.textContent = "";
+    copyFallbackWrap.hidden = true;
+    showQuestion(0, "");
+  });
+
+  showQuestion(0, "");
+})();
+</script>
+</body>
+</html>
