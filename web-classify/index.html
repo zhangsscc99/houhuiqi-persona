@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>后会友期 · 8 位嘉宾四维分类</title>
+<title>后会友期 · 8 位嘉宾性格归类</title>
 <style>
   :root {
     --bg: #0d0f12;
     --surface: #161a21;
     --surface-hover: #1e242e;
     --surface-active: #252c38;
+    --fact-bg: #131820;
     --border: #262c37;
-    --border-strong: #394252;
+    --border-strong: #3a4456;
     --text: #f2f4f8;
-    --text-muted: #98a2b3;
-    --text-dim: #6e7787;
-    --accent: #e5eaf2;
+    --text-muted: #a0aab8;
+    --text-dim: #768092;
+    --accent: #e8edf5;
     --danger: #ff6b6b;
     --danger-soft: rgba(255, 107, 107, 0.14);
-    --danger-border: rgba(255, 107, 107, 0.45);
     --ok: #98a2b3;
   }
 
@@ -44,14 +44,14 @@
     width: 100%;
     max-width: 520px;
     margin: 0 auto;
-    padding: max(16px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+    padding: max(16px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
     min-height: 100vh;
     display: flex;
     flex-direction: column;
   }
 
   .topbar {
-    padding-bottom: 16px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--border);
   }
 
@@ -59,21 +59,21 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 10px;
   }
 
   .progress-text {
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 17px;
+    font-weight: 700;
     letter-spacing: 0.02em;
     color: var(--text);
     font-variant-numeric: tabular-nums;
   }
 
-  .topbar-tip {
-    font-size: 13px;
-    color: var(--text-dim);
+  .group-badge {
+    font-size: 14px;
+    color: var(--text-muted);
     text-align: right;
   }
 
@@ -93,22 +93,18 @@
     transition: width 160ms ease;
   }
 
-  .guest-note {
-    min-height: 24px;
-    margin-top: 14px;
+  .top-guide {
+    margin: 12px 0 0;
     font-size: 14px;
+    line-height: 1.45;
     color: var(--text-muted);
-  }
-
-  .guest-note:empty {
-    margin-top: 12px;
   }
 
   .stage {
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding-top: 8px;
+    padding-top: 16px;
   }
 
   .stage[hidden] {
@@ -125,31 +121,54 @@
     display: flex;
   }
 
-  .q-meta {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-bottom: 14px;
-    letter-spacing: 0.02em;
+  .q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
   }
 
-  .q-stem {
-    margin: 0 0 28px;
-    font-size: 22px;
-    line-height: 1.48;
-    font-weight: 500;
-    color: #dfe4ec;
+  .q-guest {
+    display: inline-block;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.03em;
+  }
+
+  .q-sub {
+    font-size: 14px;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .q-fact {
+    margin: 0 0 18px;
+    padding: 16px 18px;
+    font-size: 20px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--fact-bg);
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
     word-break: break-word;
   }
 
-  .q-stem strong {
-    color: #ffffff;
-    font-weight: 700;
+  .q-ask {
+    margin: 0 0 16px;
+    font-size: 18px;
+    line-height: 1.45;
+    font-weight: 500;
+    color: var(--text-muted);
   }
 
   .q-options {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   button {
@@ -166,12 +185,12 @@
 
   .opt-btn {
     width: 100%;
-    min-height: 76px;
-    padding: 18px 20px;
+    min-height: 64px;
+    padding: 16px 18px;
     text-align: left;
-    font-size: 18px;
-    line-height: 1.48;
-    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 600;
     color: var(--text);
     background: var(--surface);
     border: 1px solid var(--border);
@@ -191,18 +210,49 @@
 
   .opt-btn.is-picked {
     border-color: var(--accent);
-    background: #1d232d;
+    background: #1f2632;
   }
 
-  .q-actions {
-    margin-top: 22px;
+  .unsure-btn {
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 18px;
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: #11151b;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+
+  .unsure-btn:hover {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border-strong);
+  }
+
+  .unsure-btn:active {
+    background: var(--surface-active);
+  }
+
+  .unsure-btn.is-picked {
+    color: var(--text);
+    border-color: var(--border-strong);
+    background: var(--surface);
+  }
+
+  .q-nav {
+    margin-top: 16px;
     display: flex;
-    gap: 12px;
+    justify-content: flex-start;
   }
 
   .sec-btn {
     min-height: 56px;
-    padding: 14px 16px;
+    padding: 14px 18px;
     font-size: 16px;
     font-weight: 500;
     color: var(--text-muted);
@@ -223,15 +273,11 @@
   }
 
   .prev-btn {
-    flex: 0 0 104px;
-  }
-
-  .skip-btn {
-    flex: 1 1 auto;
+    min-width: 112px;
   }
 
   .result {
-    padding-top: 20px;
+    padding-top: 18px;
   }
 
   .result[hidden] {
@@ -428,437 +474,400 @@
   <header class="topbar">
     <div class="topbar-row">
       <div id="progress-text" class="progress-text">第 1 / 32</div>
-      <div class="topbar-tip">中途退出不会保存</div>
+      <div id="group-badge" class="group-badge">第一组 · 闹矛盾怎么应对</div>
     </div>
     <div class="progress-track" aria-hidden="true">
       <div id="progress-fill" class="progress-fill"></div>
     </div>
+    <p id="top-guide" class="top-guide">每题都摆一句节目里的话，你只判断这句说明她/他更在意哪个</p>
   </header>
 
-  <div id="guest-note" class="guest-note" aria-live="polite"></div>
-
   <div id="quiz-stage" class="stage">
-    <!-- 1. 许飞 (Q1-Q4) -->
+    <!-- 第一组：D1 闹矛盾怎么应对 (Q1-Q8) -->
     <section class="q" data-q="1" data-guest="0" data-dim="0" data-active="true">
-      <div class="q-meta">许飞 · 第 1 / 4 题</div>
-      <h2 class="q-stem"><strong>许飞</strong> · 遇到矛盾或委屈时，她更像哪种反应？</h2>
+      <div class="q-head"><span class="q-guest">【许飞】</span><span class="q-sub">第 1 组 · 1 / 8</span></div>
+      <p class="q-fact">被疑告密，她当面追问：「你总得告诉我，我到底告了什么密。」</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
-        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
-      </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
+        <button type="button" class="opt-btn" data-choice="C">有误会非得当面问出个明白</button>
+        <button type="button" class="opt-btn" data-choice="W">怕伤和气，宁可退开不追问</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
     </section>
 
-    <section class="q" data-q="2" data-guest="0" data-dim="1">
-      <div class="q-meta">许飞 · 第 2 / 4 题</div>
-      <h2 class="q-stem"><strong>许飞</strong> · 在亲近的友情里，她更像哪种相处方式？</h2>
+    <section class="q" data-q="2" data-guest="1" data-dim="0">
+      <div class="q-head"><span class="q-guest">【厉娜】</span><span class="q-sub">第 1 组 · 2 / 8</span></div>
+      <p class="q-fact">面对许飞追问告密源头，她不对峙，只回「答案在你我心中」。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
-        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+        <button type="button" class="opt-btn" data-choice="C">有疙瘩就要当面对质个明白</button>
+        <button type="button" class="opt-btn" data-choice="W">不爱纠缠对质，心里有数就退</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="3" data-guest="0" data-dim="2">
-      <div class="q-meta">许飞 · 第 3 / 4 题</div>
-      <h2 class="q-stem"><strong>许飞</strong> · 开心、委屈或不爽的时候，她更像哪种表现？</h2>
+    <section class="q" data-q="3" data-guest="2" data-dim="0">
+      <div class="q-head"><span class="q-guest">【马天宇】</span><span class="q-sub">第 1 组 · 3 / 8</span></div>
+      <p class="q-fact">听完气话他直接「拉黑」，后来道歉也「绕开她找她老公」。</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
-        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+        <button type="button" class="opt-btn" data-choice="C">有矛盾宁可当面吵透，不躲</button>
+        <button type="button" class="opt-btn" data-choice="W">不爱正面硬碰，习惯退开绕行</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="4" data-guest="0" data-dim="3">
-      <div class="q-meta">许飞 · 第 4 / 4 题</div>
-      <h2 class="q-stem"><strong>许飞</strong> · 处理问题和判断一段关系时，她更看重哪一头？</h2>
+    <section class="q" data-q="4" data-guest="3" data-dim="0">
+      <div class="q-head"><span class="q-guest">【张萌】</span><span class="q-sub">第 1 组 · 4 / 8</span></div>
+      <p class="q-fact">她最恨被叫「老板娘」，当面质问「为什么不跟我说」。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
-        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+        <button type="button" class="opt-btn" data-choice="C">有心结宁可当面吵清，不冷战</button>
+        <button type="button" class="opt-btn" data-choice="W">闹僵就各自退开，不当面争执</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <!-- 2. 厉娜 (Q5-Q8) -->
-    <section class="q" data-q="5" data-guest="1" data-dim="0">
-      <div class="q-meta">厉娜 · 第 1 / 4 题</div>
-      <h2 class="q-stem"><strong>厉娜</strong> · 遇到矛盾或委屈时，她更像哪种反应？</h2>
+    <section class="q" data-q="5" data-guest="4" data-dim="0">
+      <div class="q-head"><span class="q-guest">【文吉儿】</span><span class="q-sub">第 1 组 · 5 / 8</span></div>
+      <p class="q-fact">心结压了八年，她在节目里「拿出三笔转账记录」当面对质。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
-        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+        <button type="button" class="opt-btn" data-choice="C">旧账压不住，非当面摊开对质</button>
+        <button type="button" class="opt-btn" data-choice="W">过了这么久就算了，悄悄翻篇</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="6" data-guest="1" data-dim="1">
-      <div class="q-meta">厉娜 · 第 2 / 4 题</div>
-      <h2 class="q-stem"><strong>厉娜</strong> · 在亲近的友情里，她更像哪种相处方式？</h2>
+    <section class="q" data-q="6" data-guest="5" data-dim="0">
+      <div class="q-head"><span class="q-guest">【王子璇】</span><span class="q-sub">第 1 组 · 6 / 8</span></div>
+      <p class="q-fact">被当面追问三万元，她先说「记不清收过」，看到记录落了泪。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
-        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+        <button type="button" class="opt-btn" data-choice="C">遇到质疑当场硬顶，针锋相对</button>
+        <button type="button" class="opt-btn" data-choice="W">不爱正面硬撕，先放软缓冲</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="7" data-guest="1" data-dim="2">
-      <div class="q-meta">厉娜 · 第 3 / 4 题</div>
-      <h2 class="q-stem"><strong>厉娜</strong> · 开心、委屈或不爽的时候，她更像哪种表现？</h2>
+    <section class="q" data-q="7" data-guest="6" data-dim="0">
+      <div class="q-head"><span class="q-guest">【白小纯】</span><span class="q-sub">第 1 组 · 7 / 8</span></div>
+      <p class="q-fact">见到青稚，他直接当面质问：「你怎么能说我人品不好呢。」</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
-        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+        <button type="button" class="opt-btn" data-choice="C">委屈憋不住，见面就当场顶回</button>
+        <button type="button" class="opt-btn" data-choice="W">有心结不当面问，自己咽下去</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="8" data-guest="1" data-dim="3">
-      <div class="q-meta">厉娜 · 第 4 / 4 题</div>
-      <h2 class="q-stem"><strong>厉娜</strong> · 处理问题和判断一段关系时，她更看重哪一头？</h2>
+    <section class="q" data-q="8" data-guest="7" data-dim="0">
+      <div class="q-head"><span class="q-guest">【青稚】</span><span class="q-sub">第 1 组 · 8 / 8</span></div>
+      <p class="q-fact">觉得白小纯训练松了、劝不动，他绕开本人「找教练打报告」。</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
-        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+        <button type="button" class="opt-btn" data-choice="C">有问题当面硬碰，直接摊开说</button>
+        <button type="button" class="opt-btn" data-choice="W">不当面硬刚，习惯找别人转达</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <!-- 3. 马天宇 (Q9-Q12) -->
-    <section class="q" data-q="9" data-guest="2" data-dim="0">
-      <div class="q-meta">马天宇 · 第 1 / 4 题</div>
-      <h2 class="q-stem"><strong>马天宇</strong> · 遇到矛盾或委屈时，他更像哪种反应？</h2>
+    <!-- 第二组：D2 朋友之间分多清 (Q9-Q16) -->
+    <section class="q" data-q="9" data-guest="0" data-dim="1">
+      <div class="q-head"><span class="q-guest">【许飞】</span><span class="q-sub">第 2 组 · 1 / 8</span></div>
+      <p class="q-fact">记着旧事，她说：「和你没有关系，这是在说我美好的记忆。」</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
-        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+        <button type="button" class="opt-btn" data-choice="B">再在意也不捆绑，各自留分寸</button>
+        <button type="button" class="opt-btn" data-choice="M">关系不分你我，盼着彼此托底</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="10" data-guest="2" data-dim="1">
-      <div class="q-meta">马天宇 · 第 2 / 4 题</div>
-      <h2 class="q-stem"><strong>马天宇</strong> · 在亲近的友情里，他更像哪种相处方式？</h2>
+    <section class="q" data-q="10" data-guest="1" data-dim="1">
+      <div class="q-head"><span class="q-guest">【厉娜】</span><span class="q-sub">第 2 组 · 2 / 8</span></div>
+      <p class="q-fact">被问以后还来往吗，她回：「会，但是不会成为朋友。」</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
-        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+        <button type="button" class="opt-btn" data-choice="B">心里筑起高墙，再熟也留距离</button>
+        <button type="button" class="opt-btn" data-choice="M">只要还有情分，就愿重新绑紧</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="11" data-guest="2" data-dim="2">
-      <div class="q-meta">马天宇 · 第 3 / 4 题</div>
-      <h2 class="q-stem"><strong>马天宇</strong> · 开心、委屈或不爽的时候，他更像哪种表现？</h2>
+    <section class="q" data-q="11" data-guest="2" data-dim="1">
+      <div class="q-head"><span class="q-guest">【马天宇】</span><span class="q-sub">第 2 组 · 3 / 8</span></div>
+      <p class="q-fact">被问交友，他说「一段关系没必要捆绑」，密友一栏填了 0。</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
-        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+        <button type="button" class="opt-btn" data-choice="B">看重独处空间，不和朋友捆绑</button>
+        <button type="button" class="opt-btn" data-choice="M">习惯走得很近，把朋友当一家</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="12" data-guest="2" data-dim="3">
-      <div class="q-meta">马天宇 · 第 4 / 4 题</div>
-      <h2 class="q-stem"><strong>马天宇</strong> · 处理问题和判断一段关系时，他更看重哪一头？</h2>
+    <section class="q" data-q="12" data-guest="3" data-dim="1">
+      <div class="q-head"><span class="q-guest">【张萌】</span><span class="q-sub">第 2 组 · 4 / 8</span></div>
+      <p class="q-fact">断联近十年，她「每到一个城市都给他带马克杯」，攒了一排。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
-        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+        <button type="button" class="opt-btn" data-choice="B">断联就划清界限，各自过日子</button>
+        <button type="button" class="opt-btn" data-choice="M">认定的朋友放不下，一直惦记</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <!-- 4. 张萌 (Q13-Q16) -->
-    <section class="q" data-q="13" data-guest="3" data-dim="0">
-      <div class="q-meta">张萌 · 第 1 / 4 题</div>
-      <h2 class="q-stem"><strong>张萌</strong> · 遇到矛盾或委屈时，她更像哪种反应？</h2>
+    <section class="q" data-q="13" data-guest="4" data-dim="1">
+      <div class="q-head"><span class="q-guest">【文吉儿】</span><span class="q-sub">第 2 组 · 5 / 8</span></div>
+      <p class="q-fact">做朋友时「日常消费她出八成、对方出两成」，以为朋友不谈钱。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
-        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+        <button type="button" class="opt-btn" data-choice="B">再熟也要算清楚，各自独立</button>
+        <button type="button" class="opt-btn" data-choice="M">把朋友当自己人，习惯多付出</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="14" data-guest="3" data-dim="1">
-      <div class="q-meta">张萌 · 第 2 / 4 题</div>
-      <h2 class="q-stem"><strong>张萌</strong> · 在亲近的友情里，她更像哪种相处方式？</h2>
+    <section class="q" data-q="14" data-guest="5" data-dim="1">
+      <div class="q-head"><span class="q-guest">【王子璇】</span><span class="q-sub">第 2 组 · 6 / 8</span></div>
+      <p class="q-fact">当场退完三万元，她干脆表态：「我不想做朋友了。」</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
-        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+        <button type="button" class="opt-btn" data-choice="B">不合适就干脆止损，分得清楚</button>
+        <button type="button" class="opt-btn" data-choice="M">哪怕闹翻也舍不得，想留住人</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="15" data-guest="3" data-dim="2">
-      <div class="q-meta">张萌 · 第 3 / 4 题</div>
-      <h2 class="q-stem"><strong>张萌</strong> · 开心、委屈或不爽的时候，她更像哪种表现？</h2>
+    <section class="q" data-q="15" data-guest="6" data-dim="1">
+      <div class="q-head"><span class="q-guest">【白小纯】</span><span class="q-sub">第 2 组 · 7 / 8</span></div>
+      <p class="q-fact">被问电竞对自己意味着什么，他很直白地回答：「赚钱。」</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
-        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+        <button type="button" class="opt-btn" data-choice="B">公私分得清，不接受高压捆绑</button>
+        <button type="button" class="opt-btn" data-choice="M">把团队当一家人，全心绑一起</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="16" data-guest="3" data-dim="3">
-      <div class="q-meta">张萌 · 第 4 / 4 题</div>
-      <h2 class="q-stem"><strong>张萌</strong> · 处理问题和判断一段关系时，她更看重哪一头？</h2>
+    <section class="q" data-q="16" data-guest="7" data-dim="1">
+      <div class="q-head"><span class="q-guest">【青稚】</span><span class="q-sub">第 2 组 · 8 / 8</span></div>
+      <p class="q-fact">被问电竞意义他答「一切」，六件旅途心愿五件想和搭档一起。</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
-        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+        <button type="button" class="opt-btn" data-choice="B">各走各的路，不把别人绑身上</button>
+        <button type="button" class="opt-btn" data-choice="M">把搭档当自己人，想一起扛着</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <!-- 5. 文吉儿 (Q17-Q20) -->
-    <section class="q" data-q="17" data-guest="4" data-dim="0">
-      <div class="q-meta">文吉儿 · 第 1 / 4 题</div>
-      <h2 class="q-stem"><strong>文吉儿</strong> · 遇到矛盾或委屈时，她更像哪种反应？</h2>
+    <!-- 第三组：D3 情绪藏不藏得住 (Q17-Q24) -->
+    <section class="q" data-q="17" data-guest="0" data-dim="2">
+      <div class="q-head"><span class="q-guest">【许飞】</span><span class="q-sub">第 3 组 · 1 / 8</span></div>
+      <p class="q-fact">厉娜情绪爆掉后，她只说「冷静一点」，自己去河边坐着消化。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
-        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+        <button type="button" class="opt-btn" data-choice="O">委屈不爽藏不住，当场就发作</button>
+        <button type="button" class="opt-btn" data-choice="R">先把情绪收住，独处慢慢消化</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="18" data-guest="4" data-dim="1">
-      <div class="q-meta">文吉儿 · 第 2 / 4 题</div>
-      <h2 class="q-stem"><strong>文吉儿</strong> · 在亲近的友情里，她更像哪种相处方式？</h2>
+    <section class="q" data-q="18" data-guest="1" data-dim="2">
+      <div class="q-head"><span class="q-guest">【厉娜】</span><span class="q-sub">第 3 组 · 2 / 8</span></div>
+      <p class="q-fact">台上听见《那年夏天》她当场泪目，跳舞时「主动张开手」邀许飞。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
-        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+        <button type="button" class="opt-btn" data-choice="O">心里有触动藏不住，直接流露</button>
+        <button type="button" class="opt-btn" data-choice="R">习惯把情绪压心底，表面克制</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="19" data-guest="4" data-dim="2">
-      <div class="q-meta">文吉儿 · 第 3 / 4 题</div>
-      <h2 class="q-stem"><strong>文吉儿</strong> · 开心、委屈或不爽的时候，她更像哪种表现？</h2>
+    <section class="q" data-q="19" data-guest="2" data-dim="2">
+      <div class="q-head"><span class="q-guest">【马天宇】</span><span class="q-sub">第 3 组 · 3 / 8</span></div>
+      <p class="q-fact">谈起录节目起争执，他说「前面忍了很长一段，旁人看不见」。</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
-        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+        <button type="button" class="opt-btn" data-choice="O">不开心立刻挂脸上，让人看穿</button>
+        <button type="button" class="opt-btn" data-choice="R">习惯先往肚里咽，旁人看不出</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="20" data-guest="4" data-dim="3">
-      <div class="q-meta">文吉儿 · 第 4 / 4 题</div>
-      <h2 class="q-stem"><strong>文吉儿</strong> · 处理问题和判断一段关系时，她更看重哪一头？</h2>
+    <section class="q" data-q="20" data-guest="3" data-dim="2">
+      <div class="q-head"><span class="q-guest">【张萌】</span><span class="q-sub">第 3 组 · 4 / 8</span></div>
+      <p class="q-fact">邀戏被拒，她脱口就说气话：「以后我的工作你都别来。」</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
-        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+        <button type="button" class="opt-btn" data-choice="O">生气藏不住，上头时张口就来</button>
+        <button type="button" class="opt-btn" data-choice="R">心里再不爽，当场也先憋住</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <!-- 6. 王子璇 (Q21-Q24) -->
-    <section class="q" data-q="21" data-guest="5" data-dim="0">
-      <div class="q-meta">王子璇 · 第 1 / 4 题</div>
-      <h2 class="q-stem"><strong>王子璇</strong> · 遇到矛盾或委屈时，她更像哪种反应？</h2>
+    <section class="q" data-q="21" data-guest="4" data-dim="2">
+      <div class="q-head"><span class="q-guest">【文吉儿】</span><span class="q-sub">第 3 组 · 5 / 8</span></div>
+      <p class="q-fact">出院时她直接喊话：「我出院了，来个人接我。」</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
-        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+        <button type="button" class="opt-btn" data-choice="O">需要和委屈藏不住，直接亮明</button>
+        <button type="button" class="opt-btn" data-choice="R">有事习惯先收着，自己默默扛</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="22" data-guest="5" data-dim="1">
-      <div class="q-meta">王子璇 · 第 2 / 4 题</div>
-      <h2 class="q-stem"><strong>王子璇</strong> · 在亲近的友情里，她更像哪种相处方式？</h2>
+    <section class="q" data-q="22" data-guest="5" data-dim="2">
+      <div class="q-head"><span class="q-guest">【王子璇】</span><span class="q-sub">第 3 组 · 6 / 8</span></div>
+      <p class="q-fact">面对争议她说：「虚荣心是真的，但那不是全部的我。」</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
-        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+        <button type="button" class="opt-btn" data-choice="O">被质疑立刻炸毛，情绪全外露</button>
+        <button type="button" class="opt-btn" data-choice="R">先稳住情绪，体面把话说圆</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="23" data-guest="5" data-dim="2">
-      <div class="q-meta">王子璇 · 第 3 / 4 题</div>
-      <h2 class="q-stem"><strong>王子璇</strong> · 开心、委屈或不爽的时候，她更像哪种表现？</h2>
+    <section class="q" data-q="23" data-guest="6" data-dim="2">
+      <div class="q-head"><span class="q-guest">【白小纯】</span><span class="q-sub">第 3 组 · 7 / 8</span></div>
+      <p class="q-fact">狠话环节刚放完重话，他转头又补了一句「早点休息」。</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
-        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+        <button type="button" class="opt-btn" data-choice="O">生气心软都藏不住，全挂嘴边</button>
+        <button type="button" class="opt-btn" data-choice="R">情绪一直藏很深，外人看不透</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="24" data-guest="5" data-dim="3">
-      <div class="q-meta">王子璇 · 第 4 / 4 题</div>
-      <h2 class="q-stem"><strong>王子璇</strong> · 处理问题和判断一段关系时，她更看重哪一头？</h2>
+    <section class="q" data-q="24" data-guest="7" data-dim="2">
+      <div class="q-head"><span class="q-guest">【青稚】</span><span class="q-sub">第 3 组 · 8 / 8</span></div>
+      <p class="q-fact">平时谦和，直到听人说队友吐槽「被青稚压力」，才裹毯痛哭。</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
-        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+        <button type="button" class="opt-btn" data-choice="O">委屈全写在脸上，当下就宣泄</button>
+        <button type="button" class="opt-btn" data-choice="R">平时收着扛着，攒久了才崩溃</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <!-- 7. 白小纯 (Q25-Q28) -->
-    <section class="q" data-q="25" data-guest="6" data-dim="0">
-      <div class="q-meta">白小纯 · 第 1 / 4 题</div>
-      <h2 class="q-stem"><strong>白小纯</strong> · 遇到矛盾或委屈时，他更像哪种反应？</h2>
+    <!-- 第四组：D4 遇事更看重什么 (Q25-Q32) -->
+    <section class="q" data-q="25" data-guest="0" data-dim="3">
+      <div class="q-head"><span class="q-guest">【许飞】</span><span class="q-sub">第 4 组 · 1 / 8</span></div>
+      <p class="q-fact">被问关系能不能修复，她直接回答「0 或 100%」。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
-        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+        <button type="button" class="opt-btn" data-choice="T">有台阶就折中处理，先往前走</button>
+        <button type="button" class="opt-btn" data-choice="F">只认心里真不真，绝不凑合</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="26" data-guest="6" data-dim="1">
-      <div class="q-meta">白小纯 · 第 2 / 4 题</div>
-      <h2 class="q-stem"><strong>白小纯</strong> · 在亲近的友情里，他更像哪种相处方式？</h2>
+    <section class="q" data-q="26" data-guest="1" data-dim="3">
+      <div class="q-head"><span class="q-guest">【厉娜】</span><span class="q-sub">第 4 组 · 2 / 8</span></div>
+      <p class="q-fact">谈起当年雪藏七年，她直言「恨过非常久，不会原谅也不会理解」。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
-        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+        <button type="button" class="opt-btn" data-choice="T">事情过了就翻篇，往前看结果</button>
+        <button type="button" class="opt-btn" data-choice="F">心里那口气没顺，难假装和解</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="27" data-guest="6" data-dim="2">
-      <div class="q-meta">白小纯 · 第 3 / 4 题</div>
-      <h2 class="q-stem"><strong>白小纯</strong> · 开心、委屈或不爽的时候，他更像哪种表现？</h2>
+    <section class="q" data-q="27" data-guest="2" data-dim="3">
+      <div class="q-head"><span class="q-guest">【马天宇】</span><span class="q-sub">第 4 组 · 3 / 8</span></div>
+      <p class="q-fact">被称退居二线是反面教材，他回：「人生的选择是不一样的。」</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
-        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+        <button type="button" class="opt-btn" data-choice="T">更看重外人眼里的体面和成绩</button>
+        <button type="button" class="opt-btn" data-choice="F">更看重自己内心舒不舒服</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="28" data-guest="6" data-dim="3">
-      <div class="q-meta">白小纯 · 第 4 / 4 题</div>
-      <h2 class="q-stem"><strong>白小纯</strong> · 处理问题和判断一段关系时，他更看重哪一头？</h2>
+    <section class="q" data-q="28" data-guest="3" data-dim="3">
+      <div class="q-head"><span class="q-guest">【张萌】</span><span class="q-sub">第 4 组 · 4 / 8</span></div>
+      <p class="q-fact">带冷战的两人去「买 4 块钱柠檬水」，没讲道理就破了冰。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
-        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+        <button type="button" class="opt-btn" data-choice="T">看重解决结果，先用行动破冰</button>
+        <button type="button" class="opt-btn" data-choice="F">非得先顺完心里那口气才肯动</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <!-- 8. 青稚 (Q29-Q32) -->
-    <section class="q" data-q="29" data-guest="7" data-dim="0">
-      <div class="q-meta">青稚 · 第 1 / 4 题</div>
-      <h2 class="q-stem"><strong>青稚</strong> · 遇到矛盾或委屈时，他更像哪种反应？</h2>
+    <section class="q" data-q="29" data-guest="4" data-dim="3">
+      <div class="q-head"><span class="q-guest">【文吉儿】</span><span class="q-sub">第 4 组 · 5 / 8</span></div>
+      <p class="q-fact">对方问价她随口说「别人给三四万」，事后却心里难受记了八年。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="C">宁可当场把话说破、追个明白，哪怕场面一时难看</button>
-        <button type="button" class="opt-btn" data-choice="W">先退开冷静、私下消化，或者绕开干脆不联系</button>
+        <button type="button" class="opt-btn" data-choice="T">价钱谈妥按规矩办，不往心去</button>
+        <button type="button" class="opt-btn" data-choice="F">看重被当不当朋友，不顺难忘</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="30" data-guest="7" data-dim="1">
-      <div class="q-meta">青稚 · 第 2 / 4 题</div>
-      <h2 class="q-stem"><strong>青稚</strong> · 在亲近的友情里，他更像哪种相处方式？</h2>
+    <section class="q" data-q="30" data-guest="5" data-dim="3">
+      <div class="q-head"><span class="q-guest">【王子璇】</span><span class="q-sub">第 4 组 · 6 / 8</span></div>
+      <p class="q-fact">当 6 天领队，她账本清清楚楚，交接留下「1100 元结余」。</p>
+      <p class="q-ask">你觉得这说明她更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="B">再亲近也留好各自空间，不勉强迁就，也不互相捆绑</button>
-        <button type="button" class="opt-btn" data-choice="M">认定了就是自己人，不分你我，愿意深度介入、彼此托底</button>
+        <button type="button" class="opt-btn" data-choice="T">做事看重条理和结果，账目清</button>
+        <button type="button" class="opt-btn" data-choice="F">随感觉和心情走，不太管细账</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
-    <section class="q" data-q="31" data-guest="7" data-dim="2">
-      <div class="q-meta">青稚 · 第 3 / 4 题</div>
-      <h2 class="q-stem"><strong>青稚</strong> · 开心、委屈或不爽的时候，他更像哪种表现？</h2>
+    <section class="q" data-q="31" data-guest="6" data-dim="3">
+      <div class="q-head"><span class="q-guest">【白小纯】</span><span class="q-sub">第 4 组 · 7 / 8</span></div>
+      <p class="q-fact">听说对方说他人品不行后，他离队断联两年，直言「恨比爱长久」。</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="O">喜怒好恶直接写在脸上，情绪来得快，藏不住也懒得装</button>
-        <button type="button" class="opt-btn" data-choice="R">习惯先把情绪收在心里、表面稳住，等独处或事后再慢慢消化</button>
+        <button type="button" class="opt-btn" data-choice="T">误会说清就翻篇，以大局为重</button>
+        <button type="button" class="opt-btn" data-choice="F">心里受过伤，难靠一句话翻篇</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
 
     <section class="q" data-q="32" data-guest="7" data-dim="3">
-      <div class="q-meta">青稚 · 第 4 / 4 题</div>
-      <h2 class="q-stem"><strong>青稚</strong> · 处理问题和判断一段关系时，他更看重哪一头？</h2>
+      <div class="q-head"><span class="q-guest">【青稚】</span><span class="q-sub">第 4 组 · 8 / 8</span></div>
+      <p class="q-fact">节目里确认传话失真，他「当场主动道歉、拥抱」修补关系。</p>
+      <p class="q-ask">你觉得这说明他更偏向哪种？</p>
       <div class="q-options">
-        <button type="button" class="opt-btn" data-choice="T">把事落地解决、账理清、体面收尾，能交代清楚就往前走</button>
-        <button type="button" class="opt-btn" data-choice="F">自己心里顺不顺、感情真不真，那口气没顺就很难假装翻篇</button>
+        <button type="button" class="opt-btn" data-choice="T">查清误会立刻认错，往前推进</button>
+        <button type="button" class="opt-btn" data-choice="F">拉不下脸，得先顺好自己委屈</button>
+        <button type="button" class="unsure-btn" data-action="unsure">说不准（用原判）</button>
       </div>
-      <div class="q-actions">
-        <button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button>
-        <button type="button" class="sec-btn skip-btn" data-action="skip">跳过（保持原判）</button>
-      </div>
+      <div class="q-nav"><button type="button" class="sec-btn prev-btn" data-action="prev">上一题</button></div>
     </section>
   </div>
 
@@ -894,18 +903,19 @@
     { name: "青稚", current: "WMRT", type: "克己共进型" }
   ];
 
-  var DIMS = [
-    { code: "D1", label: "冲突姿态" },
-    { code: "D2", label: "边界厚度" },
-    { code: "D3", label: "情绪可见度" },
-    { code: "D4", label: "处事重心" }
+  var GROUPS = [
+    { code: "D1", title: "第一组 · 闹矛盾怎么应对", label: "闹矛盾怎么应对" },
+    { code: "D2", title: "第二组 · 朋友之间分多清", label: "朋友之间分多清" },
+    { code: "D3", title: "第三组 · 情绪藏不藏得住", label: "情绪藏不藏得住" },
+    { code: "D4", title: "第四组 · 遇事更看重什么", label: "遇事更看重什么" }
   ];
 
   var qNodes = Array.prototype.slice.call(document.querySelectorAll("section.q"));
   var total = qNodes.length;
   var progressText = document.getElementById("progress-text");
+  var groupBadge = document.getElementById("group-badge");
   var progressFill = document.getElementById("progress-fill");
-  var guestNote = document.getElementById("guest-note");
+  var topGuide = document.getElementById("top-guide");
   var quizStage = document.getElementById("quiz-stage");
   var resultSection = document.getElementById("result");
   var resSummary = document.getElementById("res-summary");
@@ -918,25 +928,46 @@
   var copyFallback = document.getElementById("copy-fallback");
 
   var currentIndex = 0;
-  var answers = new Array(total).fill(null);
-  var skipped = new Array(total).fill(false);
+  var answers = [];
+  var unsureFlags = [];
   var latestCopyText = "";
+
+  function resetState() {
+    answers = [];
+    unsureFlags = [];
+    for (var g = 0; g < GUESTS.length; g++) {
+      answers.push([null, null, null, null]);
+      unsureFlags.push([false, false, false, false]);
+    }
+  }
+
+  resetState();
 
   function updateHeader(isDone) {
     if (isDone) {
       progressText.textContent = "已完成 " + total + " / " + total;
+      groupBadge.textContent = "全部完成";
       progressFill.style.width = "100%";
+      topGuide.hidden = true;
       return;
     }
     var n = currentIndex + 1;
+    var sec = qNodes[currentIndex];
+    var dimIdx = parseInt(sec.getAttribute("data-dim"), 10);
     progressText.textContent = "第 " + n + " / " + total;
+    groupBadge.textContent = GROUPS[dimIdx].title;
     progressFill.style.width = ((n / total) * 100).toFixed(3) + "%";
+    topGuide.hidden = false;
   }
 
   function syncPickedState(idx) {
     var sec = qNodes[idx];
     if (!sec) return;
-    var chosen = skipped[idx] ? null : answers[idx];
+    var gIdx = parseInt(sec.getAttribute("data-guest"), 10);
+    var dIdx = parseInt(sec.getAttribute("data-dim"), 10);
+    var isUnsure = unsureFlags[gIdx][dIdx];
+    var chosen = isUnsure ? null : answers[gIdx][dIdx];
+
     var btns = sec.querySelectorAll(".opt-btn");
     for (var i = 0; i < btns.length; i++) {
       if (chosen && btns[i].getAttribute("data-choice") === chosen) {
@@ -945,9 +976,17 @@
         btns[i].classList.remove("is-picked");
       }
     }
+    var unsureBtn = sec.querySelector(".unsure-btn");
+    if (unsureBtn) {
+      if (isUnsure) {
+        unsureBtn.classList.add("is-picked");
+      } else {
+        unsureBtn.classList.remove("is-picked");
+      }
+    }
   }
 
-  function showQuestion(idx, noteText) {
+  function showQuestion(idx) {
     currentIndex = idx;
     resultSection.hidden = true;
     quizStage.hidden = false;
@@ -960,7 +999,6 @@
     }
     syncPickedState(idx);
     updateHeader(false);
-    guestNote.textContent = noteText || "";
     window.scrollTo(0, 0);
   }
 
@@ -976,20 +1014,19 @@
       var guestChangeCodes = [];
 
       for (var d = 0; d < 4; d++) {
-        var qIdx = g * 4 + d;
         var orig = guest.current.charAt(d);
-        var val = answers[qIdx] || orig;
+        var val = answers[g][d] || orig;
         userLetters.push(val);
         if (val !== orig) {
           totalChanged++;
           diffs.push({
             dimIndex: d,
-            dimCode: DIMS[d].code,
-            dimLabel: DIMS[d].label,
+            dimCode: GROUPS[d].code,
+            dimLabel: GROUPS[d].label,
             from: orig,
             to: val
           });
-          guestChangeCodes.push(DIMS[d].code + "=" + orig + "→" + val);
+          guestChangeCodes.push(GROUPS[d].code + "=" + orig + "→" + val);
         }
       }
 
@@ -1018,9 +1055,9 @@
       }
     }
     if (changeParts.length > 0) {
-      lines.push("改动：" + changeParts.join("；"));
+      lines.push("共改了 " + totalChanged + " 处：" + changeParts.join("；"));
     } else {
-      lines.push("改动：无（32 题全部与现行一致）");
+      lines.push("共改了 0 处（32 题全部与现行一致）");
     }
 
     return {
@@ -1036,20 +1073,19 @@
     latestCopyText = data.copyText;
 
     quizStage.hidden = true;
-    guestNote.textContent = "";
     resultSection.hidden = false;
     copyStatus.textContent = "";
     copyFallbackWrap.hidden = true;
     updateHeader(true);
 
     resSummary.textContent = "";
-    resSummary.appendChild(document.createTextNode("32 题里你改了 "));
+    resSummary.appendChild(document.createTextNode("共改了 "));
     var countSpan = document.createElement("span");
     countSpan.className = data.totalChanged > 0 ? "diff-count" : "";
     countSpan.textContent = String(data.totalChanged);
     resSummary.appendChild(countSpan);
     if (data.totalChanged === 0) {
-      resSummary.appendChild(document.createTextNode(" 处（与现行编码全部一致）"));
+      resSummary.appendChild(document.createTextNode(" 处（与现行分类全部一致）"));
     } else {
       resSummary.appendChild(document.createTextNode(" 处（涉及 " + data.changedGuests + " 位嘉宾）"));
     }
@@ -1068,7 +1104,7 @@
       }
     }
     if (collisions.length > 0) {
-      resCollision.textContent = "提示：以下嘉宾的四维编码重合：" + collisions.join("；");
+      resCollision.textContent = "提示：以下嘉宾的四字母编码重合：" + collisions.join("；");
       resCollision.hidden = false;
     } else {
       resCollision.hidden = true;
@@ -1115,7 +1151,7 @@
 
       var badge = document.createElement("span");
       badge.className = isDiff ? "res-badge is-diff" : "res-badge";
-      badge.textContent = isDiff ? ("改了 " + item.diffs.length + " 维") : "一致";
+      badge.textContent = isDiff ? ("改了 " + item.diffs.length + " 处") : "一致";
 
       main.appendChild(left);
       main.appendChild(badge);
@@ -1148,13 +1184,7 @@
       renderResults();
       return;
     }
-    var prevGuestIdx = Math.floor(idx / 4);
-    var nextGuestIdx = Math.floor(next / 4);
-    var note = "";
-    if (nextGuestIdx !== prevGuestIdx) {
-      note = "已完成 " + GUESTS[prevGuestIdx].name + "（" + (prevGuestIdx + 1) + " / 8），下一位：" + GUESTS[nextGuestIdx].name;
-    }
-    showQuestion(next, note);
+    showQuestion(next);
   }
 
   quizStage.addEventListener("click", function (ev) {
@@ -1164,27 +1194,27 @@
     if (!sec || sec.getAttribute("data-active") !== "true") return;
 
     var idx = parseInt(sec.getAttribute("data-q"), 10) - 1;
+    var gIdx = parseInt(sec.getAttribute("data-guest"), 10);
+    var dIdx = parseInt(sec.getAttribute("data-dim"), 10);
     var choice = btn.getAttribute("data-choice");
     var action = btn.getAttribute("data-action");
 
     if (choice) {
-      answers[idx] = choice;
-      skipped[idx] = false;
+      answers[gIdx][dIdx] = choice;
+      unsureFlags[gIdx][dIdx] = false;
       advanceFrom(idx);
       return;
     }
 
-    if (action === "skip") {
-      var gIdx = parseInt(sec.getAttribute("data-guest"), 10);
-      var dIdx = parseInt(sec.getAttribute("data-dim"), 10);
-      answers[idx] = GUESTS[gIdx].current.charAt(dIdx);
-      skipped[idx] = true;
+    if (action === "unsure") {
+      answers[gIdx][dIdx] = GUESTS[gIdx].current.charAt(dIdx);
+      unsureFlags[gIdx][dIdx] = true;
       advanceFrom(idx);
       return;
     }
 
     if (action === "prev" && idx > 0) {
-      showQuestion(idx - 1, "");
+      showQuestion(idx - 1);
     }
   });
 
@@ -1226,15 +1256,14 @@
   });
 
   redoBtn.addEventListener("click", function () {
-    answers = new Array(total).fill(null);
-    skipped = new Array(total).fill(false);
+    resetState();
     latestCopyText = "";
     copyStatus.textContent = "";
     copyFallbackWrap.hidden = true;
-    showQuestion(0, "");
+    showQuestion(0);
   });
 
-  showQuestion(0, "");
+  showQuestion(0);
 })();
 </script>
 </body>
